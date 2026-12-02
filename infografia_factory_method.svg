@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">Infografía: patrón Factory Method</title>
+  <desc id="descripcion">Definición, estructura, ventajas y ejemplo universitario del patrón Factory Method.</desc>
+  <defs>
+    <linearGradient id="fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#102a43"/>
+      <stop offset="1" stop-color="#173f5f"/>
+    </linearGradient>
+    <style>
+      .titulo { font: 700 54px Arial, sans-serif; fill: #fff; }
+      .subtitulo { font: 400 24px Arial, sans-serif; fill: #d9eaf7; }
+      .encabezado { font: 700 29px Arial, sans-serif; fill: #102a43; }
+      .texto { font: 400 22px Arial, sans-serif; fill: #243b53; }
+      .etiqueta { font: 700 20px Arial, sans-serif; fill: #fff; }
+      .caja { fill: #fff; stroke: #c5d8e8; stroke-width: 2; }
+      .flecha { stroke: #00a6a6; stroke-width: 5; fill: none; marker-end: url(#punta); }
+    </style>
+    <marker id="punta" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 z" fill="#00a6a6"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="1500" fill="#f1f6fa"/>
+  <path d="M0 0h1200v300H0z" fill="url(#fondo)"/>
+  <text x="70" y="95" class="titulo">FACTORY METHOD</text>
+  <text x="72" y="145" class="subtitulo">Patrón creacional · Una fábrica especializada decide qué producto crear</text>
+
+  <rect x="60" y="205" width="1080" height="210" rx="24" fill="#fff"/>
+  <text x="95" y="258" class="encabezado">¿Qué es?</text>
+  <text x="95" y="305" class="texto">
+    <tspan x="95" dy="0">Define un método de creación en una clase base y permite que</tspan>
+    <tspan x="95" dy="34">las subclases elijan la clase concreta del objeto producido.</tspan>
+    <tspan x="95" dy="34">El cliente trabaja con abstracciones, no con constructores concretos.</tspan>
+  </text>
+
+  <text x="70" y="480" class="encabezado">Estructura del patrón</text>
+  <rect x="70" y="520" width="470" height="120" rx="18" class="caja"/>
+  <text x="105" y="565" class="encabezado">Creador abstracto</text>
+  <text x="105" y="605" class="texto">Declara crearProducto()</text>
+  <rect x="660" y="520" width="470" height="120" rx="18" class="caja"/>
+  <text x="695" y="565" class="encabezado">Creador concreto</text>
+  <text x="695" y="605" class="texto">Implementa la creación concreta</text>
+  <path d="M550 580h95" class="flecha"/>
+  <rect x="70" y="690" width="470" height="120" rx="18" class="caja"/>
+  <text x="105" y="735" class="encabezado">Producto abstracto</text>
+  <text x="105" y="775" class="texto">Contrato compartido</text>
+  <rect x="660" y="690" width="470" height="120" rx="18" class="caja"/>
+  <text x="695" y="735" class="encabezado">Producto concreto</text>
+  <text x="695" y="775" class="texto">Implementación especializada</text>
+  <path d="M895 645v35" class="flecha"/>
+  <path d="M550 750h95" class="flecha"/>
+
+  <rect x="60" y="860" width="1080" height="270" rx="24" fill="#dff4f2"/>
+  <text x="95" y="915" class="encabezado">Ejemplo: solicitudes universitarias</text>
+  <text x="105" y="970" class="texto">
+    <tspan x="105" dy="0">1. El agente seleccionador recibe el tipo de solicitud.</tspan>
+    <tspan x="105" dy="38">2. La fábrica concreta crea el producto adecuado:</tspan>
+    <tspan x="145" dy="38">soporte técnico · acceso a plataforma · equipo audiovisual.</tspan>
+    <tspan x="105" dy="38">3. El flujo valida y notifica el área e indicaciones correspondientes.</tspan>
+  </text>
+
+  <text x="75" y="1190" class="encabezado">¿Por qué usarlo?</text>
+  <rect x="70" y="1220" width="330" height="150" rx="18" class="caja"/>
+  <text x="95" y="1265" class="texto">
+    <tspan x="95" dy="0">Reduce el acoplamiento</tspan>
+    <tspan x="95" dy="34">entre el cliente y las</tspan>
+    <tspan x="95" dy="34">clases concretas.</tspan>
+  </text>
+  <rect x="435" y="1220" width="330" height="150" rx="18" class="caja"/>
+  <text x="460" y="1265" class="texto">
+    <tspan x="460" dy="0">Facilita añadir tipos</tspan>
+    <tspan x="460" dy="34">nuevos mediante otras</tspan>
+    <tspan x="460" dy="34">fábricas y productos.</tspan>
+  </text>
+  <rect x="800" y="1220" width="330" height="150" rx="18" class="caja"/>
+  <text x="825" y="1265" class="texto">
+    <tspan x="825" dy="0">Centraliza la decisión</tspan>
+    <tspan x="825" dy="34">de creación en el tipo</tspan>
+    <tspan x="825" dy="34">de solicitud elegido.</tspan>
+  </text>
+  <text x="70" y="1440" class="subtitulo" fill="#486581">Idea clave: delegar la creación sin cambiar el flujo que utiliza el producto.</text>
+</svg>

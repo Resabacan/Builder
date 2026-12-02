@@ -1,0 +1,52 @@
+classDiagram
+    class Solicitud {
+        -String estudiante
+        -String titulo
+        -String descripcion
+        -String tipo
+        -String prioridad
+        -boolean urgente
+        +getEstudiante() String
+        +getTitulo() String
+        +getDescripcion() String
+        +getTipo() String
+        +getPrioridad() String
+        +esUrgente() boolean
+    }
+    class ConstructorSolicitud {
+        <<interface>>
+        +establecerEstudiante(String) ConstructorSolicitud
+        +establecerTitulo(String) ConstructorSolicitud
+        +establecerDescripcion(String) ConstructorSolicitud
+        +establecerTipo(String) ConstructorSolicitud
+        +establecerPrioridad(String) ConstructorSolicitud
+        +marcarUrgente(boolean) ConstructorSolicitud
+        +construir() Solicitud
+    }
+    class ConstructorSolicitudUniversitaria {
+        -String estudiante
+        -String titulo
+        -String descripcion
+        -String tipo
+        -String prioridad
+        -boolean urgente
+        +construir() Solicitud
+    }
+    class FlujoAgentico {
+        -ValidadorSolicitudes agenteValidador
+        -ServicioNotificaciones agenteNotificador
+        +registrarSolicitud(...) Solicitud
+    }
+    class ValidadorSolicitudes {
+        +validar(Solicitud) boolean
+    }
+    class ServicioNotificaciones {
+        +notificarRegistro(Solicitud) void
+    }
+    ConstructorSolicitud <|.. ConstructorSolicitudUniversitaria
+    ConstructorSolicitudUniversitaria ..> Solicitud : construye
+    FlujoAgentico --> ConstructorSolicitudUniversitaria : utiliza
+    FlujoAgentico --> ValidadorSolicitudes : coordina
+    FlujoAgentico --> ServicioNotificaciones : coordina
+    ValidadorSolicitudes ..> Solicitud : valida
+    ServicioNotificaciones ..> Solicitud : notifica

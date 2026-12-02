@@ -1,0 +1,64 @@
+classDiagram
+    class TipoSolicitud {
+        <<enumeration>>
+        SOPORTE_TECNICO
+        ACCESO_PLATAFORMA
+        EQUIPO_AUDIOVISUAL
+    }
+    class SolicitudUniversitaria {
+        <<interface>>
+        +getSolicitante() String
+        +getDescripcion() String
+        +getTipo() String
+        +getAreaResponsable() String
+        +getPrioridad() String
+        +obtenerIndicaciones() String
+    }
+    class SolicitudUniversitariaBase {
+        <<abstract>>
+        -String solicitante
+        -String descripcion
+        -String tipo
+        -String areaResponsable
+        -String prioridad
+    }
+    class SolicitudSoporteTecnico
+    class SolicitudAccesoPlataforma
+    class SolicitudEquipoAudiovisual
+    class FabricaSolicitud {
+        <<abstract>>
+        +crearSolicitud(String, String) SolicitudUniversitaria
+    }
+    class FabricaSoporteTecnico
+    class FabricaAccesoPlataforma
+    class FabricaEquipoAudiovisual
+    class AgenteSeleccionadorFabrica {
+        +seleccionar(TipoSolicitud) FabricaSolicitud
+    }
+    class AgenteValidadorSolicitudesUniversitarias {
+        +validar(SolicitudUniversitaria) boolean
+    }
+    class AgenteNotificadorSolicitudesUniversitarias {
+        +notificarRegistro(SolicitudUniversitaria) void
+    }
+    class FlujoAgenticoFactoryMethod {
+        +registrarSolicitud(TipoSolicitud, String, String) SolicitudUniversitaria
+    }
+
+    SolicitudUniversitaria <|.. SolicitudUniversitariaBase
+    SolicitudUniversitariaBase <|-- SolicitudSoporteTecnico
+    SolicitudUniversitariaBase <|-- SolicitudAccesoPlataforma
+    SolicitudUniversitariaBase <|-- SolicitudEquipoAudiovisual
+    FabricaSolicitud <|-- FabricaSoporteTecnico
+    FabricaSolicitud <|-- FabricaAccesoPlataforma
+    FabricaSolicitud <|-- FabricaEquipoAudiovisual
+    FabricaSoporteTecnico ..> SolicitudSoporteTecnico : crea
+    FabricaAccesoPlataforma ..> SolicitudAccesoPlataforma : crea
+    FabricaEquipoAudiovisual ..> SolicitudEquipoAudiovisual : crea
+    FabricaSolicitud ..> SolicitudUniversitaria : Factory Method
+    AgenteSeleccionadorFabrica ..> TipoSolicitud : enruta
+    AgenteSeleccionadorFabrica ..> FabricaSolicitud : selecciona
+    FlujoAgenticoFactoryMethod --> AgenteSeleccionadorFabrica : coordina
+    FlujoAgenticoFactoryMethod --> AgenteValidadorSolicitudesUniversitarias : coordina
+    FlujoAgenticoFactoryMethod --> AgenteNotificadorSolicitudesUniversitarias : coordina
+    FlujoAgenticoFactoryMethod ..> FabricaSolicitud : utiliza abstracción

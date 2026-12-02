@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor Estudiante
+    participant Coordinador as FlujoAgentico
+    participant Builder as ConstructorSolicitudUniversitaria
+    participant Validador as ValidadorSolicitudes
+    participant Notificador as ServicioNotificaciones
+    Estudiante->>Coordinador: registrarSolicitud(datos)
+    Coordinador->>Builder: establecerEstudiante()
+    Coordinador->>Builder: establecerTitulo()
+    Coordinador->>Builder: establecerDescripcion()
+    Coordinador->>Builder: establecerTipo(), establecerPrioridad()
+    Coordinador->>Builder: marcarUrgente()
+    Coordinador->>Builder: construir()
+    Builder-->>Coordinador: Solicitud
+    Coordinador->>Validador: validar(solicitud)
+    alt Datos válidos
+        Validador-->>Coordinador: true
+        Coordinador->>Notificador: notificarRegistro(solicitud)
+        Notificador-->>Estudiante: Confirmación en consola
+        Coordinador-->>Estudiante: Solicitud registrada
+    else Datos inválidos
+        Validador-->>Coordinador: false
+        Coordinador-->>Estudiante: Error de validación
+    end

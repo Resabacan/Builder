@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Estudiante
+    participant Flujo as FlujoAgenticoFactoryMethod
+    participant Selector as AgenteSeleccionadorFabrica
+    participant Fabrica as FabricaSolicitud concreta
+    participant Producto as SolicitudUniversitaria concreta
+    participant Validador as AgenteValidadorSolicitudesUniversitarias
+    participant Notificador as AgenteNotificadorSolicitudesUniversitarias
+
+    Estudiante->>Flujo: registrarSolicitud(tipo, solicitante, descripcion)
+    Flujo->>Selector: seleccionar(tipo)
+    Selector-->>Flujo: fábrica concreta
+    Flujo->>Fabrica: crearSolicitud(solicitante, descripcion)
+    Note over Fabrica,Producto: Factory Method decide qué producto concreto instanciar
+    Fabrica-->>Flujo: producto SolicitudUniversitaria
+    Flujo->>Validador: validar(producto)
+    alt Datos válidos
+        Validador-->>Flujo: verdadero
+        Flujo->>Notificador: notificarRegistro(producto)
+        Notificador-->>Estudiante: confirmación e indicaciones específicas
+        Flujo-->>Estudiante: solicitud registrada
+    else Datos inválidos
+        Validador-->>Flujo: falso
+        Flujo-->>Estudiante: error de validación
+    end
